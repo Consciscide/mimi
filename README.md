@@ -1,2 +1,1 @@
-# mimi
-A SDL3 based interface library made in c
+# mimi (Minimal Immediate Mode Interface)
