@@ -44,3 +44,4 @@
             brain->isRunning = 0;
     }
     MimiEnd();
+<img width="957" height="528" alt="image" src="https://github.com/user-attachments/assets/df7720fb-4cb8-47d7-8a11-d99ba696041e" />
