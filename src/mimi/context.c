@@ -46,7 +46,7 @@ void MimiSetCursorPosition(Vector2 *position)
     mimiActiveContext->cursor = *position;
 }
 
-void MimiSetNextItemPosition(Vector2 *position)
+void MimiSetNextWidgetPosition(Vector2 *position)
 {
     if (mimiActiveContext == NULL || position == NULL) return;
     mimiActiveContext->hasNextPosition = 1;

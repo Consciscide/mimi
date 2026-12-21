@@ -86,7 +86,7 @@ void MimiBegin(SDL_Renderer *renderer, Vector2 *cursor, TTF_Font *font, MimiThem
 void MimiEnd(void);
 
 void MimiSetCursorPosition(Vector2 *position);
-void MimiSetNextItemPosition(Vector2 *position);
+void MimiSetNextWidgetPosition(Vector2 *position);
 
 void MimiFontBegin(TTF_Font *font);
 void MimiFontEnd(void);
@@ -173,16 +173,16 @@ static const Vector2 mimiDimensionFE = {432.0f, 48.0f};
 static const Vector2 mimiDimensionFF = {432.0f, 72.0f};
 
 // Mimi Alignment Values
-static const Vector2 mimiAlignmentAA = {0.0f, 0.0f};
-static const Vector2 mimiAlignmentAB = {0.0f, 0.5f};
-static const Vector2 mimiAlignmentAC = {0.0f, 1.0f};
+static const Vector2 mimiAlignmentAA = {1.0f, 1.0f};
+static const Vector2 mimiAlignmentAC = {1.0f, 0.5f};
+static const Vector2 mimiAlignmentAB = {1.0f, 0.0f};
 
-static const Vector2 mimiAlignmentBA = {0.5f, 0.0f};
-static const Vector2 mimiAlignmentBB = {0.5f, 0.5f};
-static const Vector2 mimiAlignmentBC = {0.5f, 1.0f};
+static const Vector2 mimiAlignmentCA = {0.5f, 1.0f};
+static const Vector2 mimiAlignmentCC = {0.5f, 0.5f};
+static const Vector2 mimiAlignmentCB = {0.5f, 0.0f};
 
-static const Vector2 mimiAlignmentCA = {1.0f, 0.0f};
-static const Vector2 mimiAlignmentCB = {1.0f, 0.5f};
-static const Vector2 mimiAlignmentCC = {1.0f, 1.0f};
+static const Vector2 mimiAlignmentBA = {0.0f, 1.0f};
+static const Vector2 mimiAlignmentBB = {0.0f, 0.0f};
+static const Vector2 mimiAlignmentBC = {0.0f, 0.5f};
 
 #endif

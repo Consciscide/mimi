@@ -42,6 +42,7 @@ void MimiNavigate(MimiDirection direction)
         float dy    = position->y - focusedPosition->y;
         float absDx = SDL_fabsf(dx);
         float absDy = SDL_fabsf(dy);
+
         float score = -FLT_MAX;
 
         switch ((int)direction)

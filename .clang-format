@@ -1,0 +1,21 @@
+BasedOnStyle: LLVM
+
+Language: C
+BreakBeforeBraces: Allman
+IndentWidth: 4
+ColumnLimit: 99
+UseTab: Never
+
+AlignAfterOpenBracket: Align
+AlignArrayOfStructures: Left
+AlignConsecutiveAssignments: true
+AlignConsecutiveBitFields: true
+AlignConsecutiveMacros: true
+AlignOperands: Align
+
+AllowShortBlocksOnASingleLine: Always
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+AllowShortNamespacesOnASingleLine: true
+AllowShortRecordOnASingleLine: Always

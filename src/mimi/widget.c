@@ -5,8 +5,8 @@ unsigned int MimiButtonInternal(unsigned int id, const char *lable, const Vector
 {
     if (mimiActiveContext == NULL || lable == NULL) return 0;
     if (dimensions == NULL) dimensions = &mimiDimensionDC;
-    if (alignment == NULL) alignment = &mimiAlignmentBB;
-    if (textAlignment == NULL) textAlignment = &mimiAlignmentBB;
+    if (alignment == NULL) alignment = &mimiAlignmentCC;
+    if (textAlignment == NULL) textAlignment = &mimiAlignmentCC;
 
     SDL_FRect rectangle = MimiComputeWidgetRectangle(mimiActiveContext, dimensions, alignment);
 
@@ -53,8 +53,8 @@ void MimiTextInternal(unsigned int id, const char *lable, const Vector2 *dimensi
 {
     if (mimiActiveContext == NULL || lable == NULL) return;
     if (dimensions == NULL) dimensions = &mimiDimensionDC;
-    if (alignment == NULL) alignment = &mimiAlignmentBB;
-    if (textAlignment == NULL) textAlignment = &mimiAlignmentBB;
+    if (alignment == NULL) alignment = &mimiAlignmentCC;
+    if (textAlignment == NULL) textAlignment = &mimiAlignmentCC;
 
     SDL_FRect rectangle = MimiComputeWidgetRectangle(mimiActiveContext, dimensions, alignment);
 
