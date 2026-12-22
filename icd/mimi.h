@@ -103,6 +103,7 @@ extern unsigned int mimiActiveWidgets[MIMI_MAX_WIDGET_STACK];
 
 extern int mimiPressedWidget;
 extern int mimiFocusedWidget;
+extern int mimiTriggeredWidget;
 
 void MimiNavigate(MimiDirection direction);
 void MimiProcessEvent(MimiEvent event);

@@ -4,8 +4,9 @@
 Vector2 mimiFocusableWidgets[MIMI_MAX_WIDGET_STACK]   = {0};
 unsigned int mimiActiveWidgets[MIMI_MAX_WIDGET_STACK] = {0};
 
-int mimiPressedWidget = -1;
-int mimiFocusedWidget = -1;
+int mimiPressedWidget   = -1;
+int mimiFocusedWidget   = -1;
+int mimiTriggeredWidget = -1;
 
 void MimiRefreshActiveWidgets()
 {
@@ -42,7 +43,6 @@ void MimiNavigate(MimiDirection direction)
         float dy    = position->y - focusedPosition->y;
         float absDx = SDL_fabsf(dx);
         float absDy = SDL_fabsf(dy);
-
         float score = -FLT_MAX;
 
         switch ((int)direction)
@@ -81,7 +81,8 @@ void MimiProcessEvent(MimiEvent event)
         mimiPressedWidget = mimiFocusedWidget;
         break;
     case MIMI_EVENT_LIFT:
-        mimiPressedWidget = -1;
+        mimiTriggeredWidget = mimiPressedWidget;
+        mimiPressedWidget   = -1;
         break;
     }
 }

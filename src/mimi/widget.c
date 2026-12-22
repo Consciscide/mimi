@@ -45,7 +45,13 @@ unsigned int MimiButtonInternal(unsigned int id, const char *lable, const Vector
     MimiRenderText(mimiActiveContext->renderer, &mimiTextCache, mimiActiveContext->currentFont,
                    lable, textColor, &rectangle, textAlignment);
 
-    return pressed;
+    if (mimiTriggeredWidget == (int)id)
+    {
+        mimiTriggeredWidget = -1;
+        return 1;
+    }
+
+    return 0;
 }
 
 void MimiTextInternal(unsigned int id, const char *lable, const Vector2 *dimensions,
