@@ -59,9 +59,6 @@ typedef enum
 typedef struct
 {
     SDL_Renderer *renderer;
-
-    unsigned int hasNextPosition;
-    Vector2 nextPosition;
     Vector2 cursor;
 
     unsigned int fontStackCount;
@@ -79,14 +76,11 @@ typedef struct
 // Context
 extern MimiContext *mimiActiveContext;
 
-extern Vector2 mimiFallbackPosition;
+extern Vector2 mimiFallbackContextPosition;
 extern MimiTheme mimiFallbackTheme;
 
 void MimiBegin(SDL_Renderer *renderer, Vector2 *cursor, TTF_Font *font, MimiTheme *theme);
 void MimiEnd(void);
-
-void MimiSetCursorPosition(Vector2 *position);
-void MimiSetNextWidgetPosition(Vector2 *position);
 
 void MimiFontBegin(TTF_Font *font);
 void MimiFontEnd(void);
@@ -109,81 +103,41 @@ void MimiNavigate(MimiDirection direction);
 void MimiProcessEvent(MimiEvent event);
 
 // Layout
+SDL_FRect MimiComputeWidgetRectangle(MimiContext *context, const Vector2 *dimensions,
+                                     const Vector2 *alignment, unsigned int shouldAdvanceCursor);
 void MimiRefreshActiveWidgets(void);
+void MimiRegisterFocusableWidget(unsigned int id, SDL_FRect *rectangle);
 
 // Rendering
 extern MimiTextCache mimiTextCache;
 
+void MimiRenderText(SDL_Renderer *renderer, MimiTextCache *cache, TTF_Font *font, const char *text,
+                    SDL_Color color, SDL_FRect *rectangle, const Vector2 *alignment);
 SDL_Texture *MimiGetCachedText(SDL_Renderer *renderer, MimiTextCache *textCache, TTF_Font *font,
                                const char *text, Vector2 *outDimensions);
 void MimiFreeTextCache(MimiTextCache *textCache);
 
 // Internal Widgets
+extern Vector2 mimiFallbackDimensions;
+extern Vector2 mimiFallbackWidgetDimensions;
+extern Vector2 mimiFallbackBoxDimensions;
+extern Vector2 mimiFallbackSpacingDimensions;
+
+extern Vector2 mimiFallbackAlignment;
+
 unsigned int MimiButtonInternal(unsigned int id, const char *lable, const Vector2 *dimensions,
                                 const Vector2 *alignment, const Vector2 *textAlignment);
+unsigned int MimiCheckboxInternal(unsigned int id, const char *lable, unsigned int *value,
+                                  const Vector2 *dimensions, const Vector2 *alignment,
+                                  const Vector2 *boxDimensions, const Vector2 *textAlignment);
 void MimiTextInternal(unsigned int id, const char *lable, const Vector2 *dimensions,
                       const Vector2 *alignment, const Vector2 *textAlignment);
 void MimiSpacingInternal(unsigned int id, const Vector2 *dimensions);
 
 // External Widgets
-#define MimiButton(lable, ...) MimiButtonInternal(__COUNTER__, lable, __VA_ARGS__)
-#define MimiText(lable, ...)   MimiTextInternal(__COUNTER__, lable, __VA_ARGS__)
-#define MimiSpacing(...)       MimiSpacingInternal(__COUNTER__, __VA_ARGS__)
-
-// Mimi Dimension Values
-static const Vector2 mimiDimensionAA = {0.0f, 0.0f};
-static const Vector2 mimiDimensionAB = {0.0f, 12.0f};
-static const Vector2 mimiDimensionAC = {0.0f, 24.0f};
-static const Vector2 mimiDimensionAD = {0.0f, 32.0f};
-static const Vector2 mimiDimensionAE = {0.0f, 48.0f};
-static const Vector2 mimiDimensionAF = {0.0f, 72.0f};
-
-static const Vector2 mimiDimensionBA = {64.0f, 0.0f};
-static const Vector2 mimiDimensionBB = {64.0f, 12.0f};
-static const Vector2 mimiDimensionBC = {64.0f, 24.0f};
-static const Vector2 mimiDimensionBD = {64.0f, 32.0f};
-static const Vector2 mimiDimensionBE = {64.0f, 48.0f};
-static const Vector2 mimiDimensionBF = {64.0f, 72.0f};
-
-static const Vector2 mimiDimensionCA = {128.0f, 0.0f};
-static const Vector2 mimiDimensionCB = {128.0f, 12.0f};
-static const Vector2 mimiDimensionCC = {128.0f, 24.0f};
-static const Vector2 mimiDimensionCD = {128.0f, 32.0f};
-static const Vector2 mimiDimensionCE = {128.0f, 48.0f};
-static const Vector2 mimiDimensionCF = {128.0f, 72.0f};
-
-static const Vector2 mimiDimensionDA = {192.0f, 0.0f};
-static const Vector2 mimiDimensionDB = {192.0f, 12.0f};
-static const Vector2 mimiDimensionDC = {192.0f, 24.0f};
-static const Vector2 mimiDimensionDD = {192.0f, 32.0f};
-static const Vector2 mimiDimensionDE = {192.0f, 48.0f};
-static const Vector2 mimiDimensionDF = {192.0f, 72.0f};
-
-static const Vector2 mimiDimensionEA = {228.0f, 0.0f};
-static const Vector2 mimiDimensionEB = {288.0f, 12.0f};
-static const Vector2 mimiDimensionEC = {288.0f, 24.0f};
-static const Vector2 mimiDimensionED = {288.0f, 32.0f};
-static const Vector2 mimiDimensionEE = {288.0f, 48.0f};
-static const Vector2 mimiDimensionEF = {288.0f, 72.0f};
-
-static const Vector2 mimiDimensionFA = {432.0f, 0.0f};
-static const Vector2 mimiDimensionFB = {432.0f, 12.0f};
-static const Vector2 mimiDimensionFC = {432.0f, 24.0f};
-static const Vector2 mimiDimensionFD = {432.0f, 32.0f};
-static const Vector2 mimiDimensionFE = {432.0f, 48.0f};
-static const Vector2 mimiDimensionFF = {432.0f, 72.0f};
-
-// Mimi Alignment Values
-static const Vector2 mimiAlignmentAA = {1.0f, 1.0f};
-static const Vector2 mimiAlignmentAC = {1.0f, 0.5f};
-static const Vector2 mimiAlignmentAB = {1.0f, 0.0f};
-
-static const Vector2 mimiAlignmentCA = {0.5f, 1.0f};
-static const Vector2 mimiAlignmentCC = {0.5f, 0.5f};
-static const Vector2 mimiAlignmentCB = {0.5f, 0.0f};
-
-static const Vector2 mimiAlignmentBA = {0.0f, 1.0f};
-static const Vector2 mimiAlignmentBB = {0.0f, 0.0f};
-static const Vector2 mimiAlignmentBC = {0.0f, 0.5f};
+#define MimiButton(...)   MimiButtonInternal(__COUNTER__, __VA_ARGS__)
+#define MimiCheckbox(...) MimiCheckboxInternal(__COUNTER__, __VA_ARGS__)
+#define MimiText(...)     MimiTextInternal(__COUNTER__, __VA_ARGS__)
+#define MimiSpacing(...)  MimiSpacingInternal(__COUNTER__, __VA_ARGS__)
 
 #endif

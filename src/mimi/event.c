@@ -1,4 +1,4 @@
-#include "mimi-internal.h"
+#include "mimi.h"
 #include <float.h>
 
 Vector2 mimiFocusableWidgets[MIMI_MAX_WIDGET_STACK]   = {0};
@@ -7,22 +7,6 @@ unsigned int mimiActiveWidgets[MIMI_MAX_WIDGET_STACK] = {0};
 int mimiPressedWidget   = -1;
 int mimiFocusedWidget   = -1;
 int mimiTriggeredWidget = -1;
-
-void MimiRefreshActiveWidgets()
-{
-    for (int i = 0; i < MIMI_MAX_WIDGET_STACK; i++) mimiActiveWidgets[i] = 0;
-}
-
-void MimiRegisterFocusableWidget(unsigned int id, SDL_FRect *rectangle)
-{
-    if (rectangle == NULL || id >= MIMI_MAX_WIDGET_STACK) return;
-
-    mimiFocusableWidgets[id] =
-        (Vector2){rectangle->x + rectangle->w * 0.5f, rectangle->y + rectangle->h * 0.5f};
-    mimiActiveWidgets[id] = 1;
-
-    if (mimiFocusedWidget == -1) mimiFocusedWidget = id;
-}
 
 void MimiNavigate(MimiDirection direction)
 {

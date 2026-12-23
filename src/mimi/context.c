@@ -3,8 +3,8 @@
 
 MimiContext *mimiActiveContext = NULL;
 
-Vector2 mimiFallbackPosition = {0.0f, 0.0f};
-MimiTheme mimiFallbackTheme  = {
+Vector2 mimiFallbackContextPosition = {0.0f, 0.0f};
+MimiTheme mimiFallbackTheme         = {
     .colorT = {0,   0,   0,   0  }, // Transparent
     .colorA = {0,   0,   0,   255}, // 0.0x
     .colorB = {51,  51,  51,  255}, // 0.2x
@@ -16,16 +16,13 @@ MimiTheme mimiFallbackTheme  = {
 
 void MimiBegin(SDL_Renderer *renderer, Vector2 *cursor, TTF_Font *font, MimiTheme *theme)
 {
-    if (cursor == NULL) cursor = &mimiFallbackPosition;
+    if (cursor == NULL) cursor = &mimiFallbackContextPosition;
     if (theme == NULL) theme = &mimiFallbackTheme;
 
     static MimiContext context = {0};
 
     context.renderer = renderer;
-
-    context.hasNextPosition = 0;
-    context.nextPosition    = (Vector2){0.0f, 0.0f};
-    context.cursor          = *cursor;
+    context.cursor   = *cursor;
 
     context.themeStackCount = 0;
     context.defaultTheme    = theme;
@@ -39,19 +36,6 @@ void MimiBegin(SDL_Renderer *renderer, Vector2 *cursor, TTF_Font *font, MimiThem
 }
 
 void MimiEnd(void) { mimiActiveContext = NULL; }
-
-void MimiSetCursorPosition(Vector2 *position)
-{
-    if (mimiActiveContext == NULL || position == NULL) return;
-    mimiActiveContext->cursor = *position;
-}
-
-void MimiSetNextWidgetPosition(Vector2 *position)
-{
-    if (mimiActiveContext == NULL || position == NULL) return;
-    mimiActiveContext->hasNextPosition = 1;
-    mimiActiveContext->nextPosition    = *position;
-}
 
 void MimiFontBegin(TTF_Font *font)
 {

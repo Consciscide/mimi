@@ -1,4 +1,4 @@
-#include "mimi-internal.h"
+#include "mimi.h"
 #include <stdio.h>
 
 MimiTextCache mimiTextCache = {0};
