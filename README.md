@@ -7,41 +7,66 @@
 ### Features
 - Custom Font Support
 - Custom Theme Support
+- Optional Preset Dimensions/Alignments
 - Keyboard Navigation
 
 ### What mimi doesn't have
 - Context Alignment
 - Mouse Navigation
 
-### Simple mimi code example
-    Vector2 windowCenter = {brain->windowWidth * 0.5f, brain->windowHeight * 0.5f};
-    
-    // Comvined dimensions of all widgets
-    Vector2 combinedDimensions = {0.0f, (mimiDimensionDC.y * 3.0f) + (mimiDimensionAB.y * 1.0f)};
+### Simple mimi example
+<img width="958" height="528" alt="image" src="https://github.com/user-attachments/assets/b2351b0e-512a-42c8-8568-b783646ccab5" />
 
-    MimiBegin(
-        brain->renderer,
-        &(Vector2){windowCenter.x + combinedDimensions.x, windowCenter.y - combinedDimensions.y},
-        defaultFont, NULL);
+    Vector2 windowCenter          = {brain->windowWidth * 0.5f, brain->windowHeight * 0.5f};
+    Vector2 cursorInitialPosition = {windowCenter.x, windowCenter.y - 128.0f};
+
+    MimiRefreshActiveWidgets();
+
+    MimiBegin(brain->renderer, &cursorInitialPosition, defaultFont, NULL);
     {
         MimiText("Example Program", NULL, NULL, NULL);
         MimiText("(Press arrow keys to navigate)", NULL, NULL, NULL);
         MimiSpacing(NULL);
+        MimiSpacing(NULL);
 
-        // Set cursor's x axis to the window's center offset to the left
-        mimiActiveContext->cursor.x = windowCenter.x - mimiDimensionBA.x * 0.125f;
+        static unsigned int submenu = 0;
+        MimiCheckbox("I'm a checkbox!", &submenu, NULL, NULL, NULL, NULL);
 
-        if (MimiButton("printf(\"\\nHello World!\");", &mimiDimensionEC, &mimiAlignmentAC, NULL))
-            printf("\nHello World!");
+        mimiActiveContext->cursor.y -= mimiFallbackWidgetDimensions.y;
+        mimiActiveContext->cursor.x +=
+            (mimiFallbackWidgetDimensions.x * 0.5f) + mimiFallbackSpacingDimensions.x;
 
-        // Set cursor's x axis to the window's center offset to the right
-        mimiActiveContext->cursor.x = windowCenter.x + mimiDimensionBA.x * 0.125f;
+        MimiText("<- Opens Submenu", NULL, &mimiAlignmentBC, &mimiAlignmentBC);
 
-        // Offset cursor's y axis by one widget height
-        mimiActiveContext->cursor.y -= mimiDimensionEC.y;
+        mimiActiveContext->cursor.x = cursorInitialPosition.x;
 
-        if (MimiButton("Exit Program", &mimiDimensionEC, &mimiAlignmentBC, NULL))
-            brain->isRunning = 0;
+        MimiSpacing(NULL);
+
+        if (submenu == 1)
+        {
+            if (MimiButton("I'm a button!", NULL, NULL, NULL)) printf("Hello World!\n");
+
+            mimiActiveContext->cursor.y -= mimiFallbackWidgetDimensions.y;
+            mimiActiveContext->cursor.x +=
+                (mimiFallbackWidgetDimensions.x * 0.5f) + mimiFallbackSpacingDimensions.x;
+
+            MimiText("<- Prints \"Hello World!\"", NULL, &mimiAlignmentBC, &mimiAlignmentBC);
+
+            mimiActiveContext->cursor.x = cursorInitialPosition.x;
+            MimiSpacing(NULL);
+            MimiSpacing(NULL);
+        }
+
+        if (MimiButton("I'm a button!", NULL, NULL, NULL)) brain->isRunning = 0;
+
+        mimiActiveContext->cursor.y -= mimiFallbackWidgetDimensions.y;
+        mimiActiveContext->cursor.x +=
+            (mimiFallbackWidgetDimensions.x * 0.5f) + mimiFallbackSpacingDimensions.x;
+
+        MimiText("<- Exits Program", NULL, &mimiAlignmentBC, &mimiAlignmentBC);
+
+        mimiActiveContext->cursor.x = cursorInitialPosition.x;
+        MimiSpacing(NULL);
+
     }
     MimiEnd();
-<img width="957" height="528" alt="image" src="https://github.com/user-attachments/assets/df7720fb-4cb8-47d7-8a11-d99ba696041e" />
