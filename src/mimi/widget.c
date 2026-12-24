@@ -70,16 +70,11 @@ unsigned int MimiCheckboxInternal(unsigned int id, const char *lable, unsigned i
     if (boxDimensions == NULL) boxDimensions = &mimiFallbackBoxDimensions;
     if (textAlignment == NULL) textAlignment = &mimiFallbackAlignment;
 
-    SDL_FRect rectangle = MimiComputeWidgetRectangle(mimiActiveContext, dimensions, alignment, 0);
-
-    MimiRegisterFocusableWidget(id, &rectangle);
-
-    SDL_FRect boxRectangle =
-        MimiComputeWidgetRectangle(mimiActiveContext, boxDimensions, &(Vector2){0.0f, 0.5f}, 1);
-    boxRectangle.x -= rectangle.w * 0.5f;
-
+    SDL_FRect rectangle = MimiComputeWidgetRectangle(mimiActiveContext, dimensions, alignment, 1);
+    SDL_FRect boxRectangle = {rectangle.x, rectangle.y, boxDimensions->x, boxDimensions->y};
     SDL_FRect checkRectangle = {boxRectangle.x + 3.0f, boxRectangle.y + 3.0f,
                                 boxRectangle.w - 6.0f, boxRectangle.h - 6.0f};
+    MimiRegisterFocusableWidget(id, &rectangle);
 
     unsigned int pressed = (mimiPressedWidget == (int)id);
     unsigned int checked = (*value == 1);
